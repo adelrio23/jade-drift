@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Jade Drift — Zen Tile Match</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Shared inline SVG gradient definitions directly under <body> so icons render identically across every screen & modal -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="jd-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF3B0" />
+        <stop offset="48%" stop-color="#F7C948" />
+        <stop offset="100%" stop-color="#C88212" />
+      </linearGradient>
+      <linearGradient id="jd-jade" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#A7F3D0" />
+        <stop offset="50%" stop-color="#34D399" />
+        <stop offset="100%" stop-color="#059669" />
+      </linearGradient>
+      <linearGradient id="jd-lantern" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFE58F" />
+        <stop offset="55%" stop-color="#FF9F43" />
+        <stop offset="100%" stop-color="#D9480F" />
+      </linearGradient>
+      <linearGradient id="jd-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E0F2FE" />
+        <stop offset="50%" stop-color="#38BDF8" />
+        <stop offset="100%" stop-color="#0284C7" />
+      </linearGradient>
+      <linearGradient id="jd-rose" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FBCFE8" />
+        <stop offset="50%" stop-color="#FB7185" />
+        <stop offset="100%" stop-color="#BE123C" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Full-bleed live Neon-Zen water pond + 3D tile canvas -->
+  <canvas id="game-canvas" aria-label="Jade Drift 3D Tile Board"></canvas>
+
+  <!-- ==================== HOME SCREEN ==================== -->
+  <section id="screen-home" class="screen active" aria-label="Home">
+    <header class="home-top">
+      <button id="btn-home-coins" class="pill-badge coin-pill" type="button" aria-label="Open Jade Shop">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="url(#jd-gold)" stroke="#784208" stroke-width="1.5"/><rect x="9" y="9" width="6" height="6" rx="1" fill="#0B2A30" stroke="#FFF3B0" stroke-width="1"/></svg>
+        <span id="home-coin-val">150</span>
+        <span class="plus-dot">+</span>
+      </button>
+
+      <div class="home-top-right">
+        <button id="btn-home-sound" class="icon-btn" type="button" aria-label="Toggle Sound">
+          <svg class="ic sound-on" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5.5 4.5V5L8 9.5H4z" fill="url(#jd-jade)"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="ic sound-off" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5.5 4.5V5L8 9.5H4z" fill="#64748B"/><path d="M16 9l6 6M22 9l-6 6" stroke="#FB7185" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btn-home-shop" class="icon-btn shop-glow" type="button" aria-label="Jade Shop">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 9l2-5h12l2 5v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z" fill="url(#jd-gold)" stroke="#6B3A06" stroke-width="1.3"/><path d="M4 9h16M9 13a3 3 0 0 0 6 0" fill="none" stroke="#FFFBEB" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="home-hero">
+      <div class="lantern-crest" aria-hidden="true">
+        <svg viewBox="0 0 96 96" class="crest-svg">
+          <circle cx="48" cy="48" r="42" fill="rgba(255, 196, 77, 0.14)" stroke="rgba(255, 216, 102, 0.4)" stroke-width="1.5"/>
+          <path d="M36 22h24l3 7H33l3-7z" fill="url(#jd-gold)"/>
+          <ellipse cx="48" cy="50" rx="22" ry="23" fill="url(#jd-lantern)" stroke="#FFF3B0" stroke-width="2"/>
+          <ellipse cx="48" cy="50" rx="11" ry="22" fill="none" stroke="rgba(255,245,204,0.55)" stroke-width="1.6"/>
+          <rect x="39" y="72" width="18" height="6" rx="2" fill="url(#jd-gold)"/>
+          <path d="M48 78v10M44 80l-2 7M52 80l2 7" stroke="#F7C948" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="game-logo">
+        <span class="logo-jade">JADE</span>
+        <span class="logo-drift">DRIFT</span>
+      </h1>
+      <p class="hero-tagline">3D Zen Tile Match &middot; Lantern Current Shifts</p>
+
+      <div class="hero-chapter-pill">
+        <span class="dot-jade"></span>
+        <span id="home-chapter-label">Chapter 1 &middot; Moonlit Lotus Pond</span>
+      </div>
+    </div>
+
+    <div class="home-actions">
+      <button id="btn-play" class="btn-primary-3d" type="button">
+        <svg class="ic-lg" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5V4.5z" fill="#04221C"/></svg>
+        <span id="btn-play-label">PLAY LEVEL 1</span>
+      </button>
+
+      <div class="home-sub-row">
+        <button id="btn-daily" class="btn-secondary-3d daily-btn" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="url(#jd-gold)"/><path d="M12 7v5l3.5 2" stroke="#08242A" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+          <div class="btn-stack">
+            <span class="btn-title">DAILY ZEN</span>
+            <span id="daily-sub" class="btn-sub">+50 Coins</span>
+          </div>
+        </button>
+
+        <button id="btn-levels" class="btn-secondary-3d" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2" fill="url(#jd-jade)"/><rect x="14" y="4" width="7" height="7" rx="2" fill="url(#jd-cyan)"/><rect x="3" y="14" width="7" height="7" rx="2" fill="url(#jd-gold)"/><rect x="14" y="14" width="7" height="7" rx="2" fill="url(#jd-rose)"/></svg>
+          <div class="btn-stack">
+            <span class="btn-title">CHAPTERS</span>
+            <span id="levels-sub" class="btn-sub">60 Levels</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="home-stats-strip">
+        <div class="stat-chip">
+          <span class="stat-k">CLEARED</span>
+          <span id="stat-cleared" class="stat-v">0 / 60</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-k">STREAK</span>
+          <span id="stat-streak" class="stat-v">0 Days</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-k">BEST ZEN</span>
+          <span id="stat-best-combo" class="stat-v">x1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GAMEPLAY HUD ==================== -->
+  <section id="screen-game" class="screen" aria-label="Gameplay">
+    <div class="hud-header-group">
+    <header class="hud-top">
+      <div class="hud-left">
+        <button id="btn-back-home" class="icon-btn sm" type="button" aria-label="Home">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#D1FAE5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="hud-level-box">
+          <span id="hud-level-title" class="hud-lvl">LEVEL 1</span>
+          <span id="hud-tiles-left" class="hud-sub">18 Tiles Left</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-hud-coins" class="pill-badge coin-pill sm" type="button" aria-label="Shop">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="url(#jd-gold)" stroke="#784208" stroke-width="1.5"/><rect x="9" y="9" width="6" height="6" rx="1" fill="#0B2A30" stroke="#FFF3B0" stroke-width="1"/></svg>
+          <span id="hud-coin-val">150</span>
+        </button>
+        <button id="btn-hud-sound" class="icon-btn sm" type="button" aria-label="Toggle Sound">
+          <svg class="ic sound-on" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5.5 4.5V5L8 9.5H4z" fill="url(#jd-jade)"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="ic sound-off" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5.5 4.5V5L8 9.5H4z" fill="#64748B"/><path d="M16 9l6 6M22 9l-6 6" stroke="#FB7185" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btn-help" class="icon-btn sm" type="button" aria-label="How to Play">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="url(#jd-gold)" stroke-width="2"/><path d="M9.5 9.2a2.6 2.6 0 1 1 4.2 2c-.9.7-1.7 1.2-1.7 2.3M12 17h.01" fill="none" stroke="#FEF3C7" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btn-restart" class="icon-btn sm" type="button" aria-label="Restart Level">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95L19 9V4h-5l1.8 1.8" fill="none" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact Lantern Current & Zen Combo Bar tucked cleanly below header -->
+    <div class="hud-current-bar">
+      <div class="current-pill">
+        <svg class="ic-xs" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="8" fill="url(#jd-lantern)" stroke="#FFF3B0" stroke-width="1.5"/></svg>
+        <span id="hud-current-label">Lantern Current: Drift Right</span>
+        <span id="hud-current-arrow" class="dir-arrow">&#x2192;</span>
+      </div>
+      <div id="hud-combo-pill" class="combo-pill">
+        <span class="combo-k">ZEN</span>
+        <span id="hud-combo-val" class="combo-v">x1</span>
+      </div>
+    </div>
+    </div>
+
+    <!-- Floating celebratory banner for Lantern Current / Gold Uncovered -->
+    <div id="shift-toast" class="shift-toast" aria-live="polite"></div>
+
+    <!-- Bottom Lacquer Dock spacer + 3 Tactile Boosters -->
+    <footer class="hud-bottom">
+      <div id="hud-tip-banner" class="hud-tip">Match 3 glowing Lantern tiles to shift the top layer &amp; uncover Gold!</div>
+      <div class="booster-bar">
+        <button id="btn-undo" class="booster-btn" type="button">
+          <span id="badge-undo" class="booster-badge">3</span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="url(#jd-cyan)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="booster-lbl">UNDO</span>
+          <span id="cost-undo" class="booster-cost">Stock</span>
+        </button>
+
+        <button id="btn-hint" class="booster-btn booster-gold" type="button">
+          <span id="badge-hint" class="booster-badge">2</span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L21 9.5l-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.4-.9L12 3z" fill="url(#jd-gold)" stroke="#6B3A06" stroke-width="1.2"/></svg>
+          <span class="booster-lbl">HINT</span>
+          <span id="cost-hint" class="booster-cost">Stock</span>
+        </button>
+
+        <button id="btn-shuffle" class="booster-btn booster-jade" type="button">
+          <span id="badge-shuffle" class="booster-badge">1</span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 8h4l8 8h4M20 8h-4l-2.5 2.5M4 16h4l2.5-2.5M17 5l3 3-3 3M17 13l3 3-3 3" fill="none" stroke="url(#jd-jade)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="booster-lbl">SHUFFLE</span>
+          <span id="cost-shuffle" class="booster-cost">Stock</span>
+        </button>
+
+        <button id="btn-free-hint-ad" class="booster-btn booster-ad" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="url(#jd-lantern)" stroke="#FFF3B0" stroke-width="1.3"/><path d="M10 9l5.5 3-5.5 3V9z" fill="#071E22"/></svg>
+          <span class="booster-lbl">FREE +1</span>
+          <span class="booster-cost">Watch Ad</span>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== WIN MODAL ==================== -->
+  <div id="modal-win" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Level Complete">
+    <div class="modal-card win-card">
+      <div class="modal-crest">
+        <svg viewBox="0 0 64 64" class="ic-xl"><circle cx="32" cy="32" r="28" fill="rgba(52,211,153,0.16)" stroke="url(#jd-gold)" stroke-width="2.5"/><path d="M32 12l5.8 12.2L51 26l-9.6 9.1 2.4 13.4L32 42l-11.8 6.5 2.4-13.4L13 26l13.2-1.8L32 12z" fill="url(#jd-gold)"/></svg>
+      </div>
+      <h2 id="win-title" class="modal-title">SERENE CLEAR!</h2>
+      <p id="win-subtitle" class="modal-sub">Level 1 Complete</p>
+
+      <div class="win-rewards-grid">
+        <div class="reward-tile">
+          <span class="rk">SCORE</span>
+          <span id="win-score" class="rv">1,240</span>
+        </div>
+        <div class="reward-tile">
+          <span class="rk">ZEN COMBO</span>
+          <span id="win-combo" class="rv gold">x3</span>
+        </div>
+        <div class="reward-tile">
+          <span class="rk">COINS</span>
+          <span id="win-coins" class="rv jade">+40</span>
+        </div>
+      </div>
+
+      <button id="btn-win-double" class="btn-gold-3d" type="button">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="#071E22"/><path d="M10 9l5.5 3-5.5 3V9z" fill="#FFD866"/></svg>
+        <span id="win-double-lbl">WATCH AD FOR 2X COINS</span>
+      </button>
+
+      <button id="btn-win-next" class="btn-primary-3d" type="button">
+        <span>NEXT LEVEL</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== DOCK FULL / REVIVE MODAL ==================== -->
+  <div id="modal-fail" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Dock Full">
+    <div class="modal-card fail-card">
+      <div class="modal-crest">
+        <svg viewBox="0 0 64 64" class="ic-xl"><circle cx="32" cy="32" r="28" fill="rgba(251,113,133,0.15)" stroke="url(#jd-rose)" stroke-width="2.5"/><path d="M22 22l20 20M42 22L22 42" stroke="url(#jd-rose)" stroke-width="4.5" stroke-linecap="round"/></svg>
+      </div>
+      <h2 class="modal-title rose">DOCK FULL</h2>
+      <p class="modal-sub">Return 3 dock tiles to the pond &amp; keep your Zen streak alive!</p>
+
+      <div class="modal-stack">
+        <button id="btn-revive-coins" class="btn-gold-3d" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#08242A" stroke="#FFD866" stroke-width="2"/><rect x="9.5" y="9.5" width="5" height="5" fill="#FFD866"/></svg>
+          <span>REVIVE &middot; 80 COINS</span>
+        </button>
+        <button id="btn-revive-ad" class="btn-primary-3d" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="#04221C"/><path d="M10 9l5.5 3-5.5 3V9z" fill="#34D399"/></svg>
+          <span>FREE REVIVE (WATCH AD)</span>
+        </button>
+        <div class="modal-row-2">
+          <button id="btn-fail-shop" class="btn-secondary-3d compact" type="button">JADE SHOP</button>
+          <button id="btn-fail-restart" class="btn-secondary-3d compact" type="button">RESTART</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JADE SHOP MODAL (StoreKit 2 IAP) ==================== -->
+  <div id="modal-shop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Jade Shop">
+    <div class="modal-card shop-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title sm">JADE SANCTUARY SHOP</h2>
+          <p class="modal-sub sm">Boosters, Coins &amp; Ad-Free Zen</p>
+        </div>
+        <button id="btn-shop-close" class="icon-btn sm" type="button" aria-label="Close Shop">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="shop-balance-bar">
+        <div class="bal-chip">
+          <svg class="ic-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="url(#jd-gold)"/></svg>
+          <span id="shop-coins-val">150</span> Coins
+        </div>
+        <div class="bal-chip"><span id="shop-hints-val">2</span> Hints</div>
+        <div class="bal-chip"><span id="shop-shuffles-val">1</span> Shuffles</div>
+      </div>
+
+      <div id="shop-list" class="shop-list"></div>
+
+      <div class="shop-footer">
+        <button id="btn-restore-iap" class="btn-restore" type="button">Restore Purchases</button>
+        <span id="shop-status" class="shop-status"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTERS / LEVELS MODAL ==================== -->
+  <div id="modal-levels" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Select Level">
+    <div class="modal-card levels-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title sm">60 ZEN LEVELS</h2>
+          <p class="modal-sub sm">6 Moonlit Chapters</p>
+        </div>
+        <button id="btn-levels-close" class="icon-btn sm" type="button" aria-label="Close Levels">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="levels-grid" class="levels-grid"></div>
+    </div>
+  </div>
+
+  
+  <!-- ==================== HOW TO PLAY MODAL ==================== -->
+  <div id="modal-help" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="How to Play">
+    <div class="modal-card help-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title sm">HOW TO PLAY</h2>
+          <p class="modal-sub sm">Master the Lantern Current</p>
+        </div>
+        <button id="btn-help-close" class="icon-btn sm" type="button" aria-label="Close How to Play">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="help-steps">
+        <div class="help-step">
+          <span class="help-num">1</span>
+          <div class="help-copy"><strong>Match 3 Unlocked Tiles</strong><span>Tap bright top-layer tiles into the 7-slot dock to clear trios.</span></div>
+        </div>
+        <div class="help-step">
+          <span class="help-num gold">2</span>
+          <div class="help-copy"><strong>Trigger Lantern Currents</strong><span>Clear 3 glowing Lantern tiles to glide the top layer one notch.</span></div>
+        </div>
+        <div class="help-step">
+          <span class="help-num jade">3</span>
+          <div class="help-copy"><strong>Uncover Buried Gold</strong><span>Current shifts expose Gold Bonus tiles &amp; build Zen Combos!</span></div>
+        </div>
+      </div>
+      <button id="btn-help-gotit" class="btn-primary-3d" type="button">GOT IT</button>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

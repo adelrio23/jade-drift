@@ -1,0 +1,15 @@
+{
+  "appId": "com.riverdevelopment.jadedrift",
+  "appName": "Jade Drift",
+  "webDir": "www",
+  "backgroundColor": "#051418",
+  "loggingBehavior": "none",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#051418",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "preferredContentMode": "mobile",
+    "webContentsDebuggingEnabled": false
+  }
+}
